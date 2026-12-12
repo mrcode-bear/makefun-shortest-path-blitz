@@ -20,6 +20,7 @@ for idx in range(q):
     by_source.setdefault(s, []).append((t, idx))
 
 answers = [-1] * q
+push, pop = heapq.heappush, heapq.heappop
 for source, targets in by_source.items():
     wanted = {}
     for t, idx in targets:
@@ -28,7 +29,7 @@ for source, targets in by_source.items():
     heap = [(0, source)]
     remaining = len(wanted)
     while heap and remaining:
-        d, u = heapq.heappop(heap)
+        d, u = pop(heap)
         if d != dist.get(u):
             continue
         if u in wanted:
@@ -41,7 +42,7 @@ for source, targets in by_source.items():
             nd = d + w
             if nd < dist.get(v, 1 << 62):
                 dist[v] = nd
-                heapq.heappush(heap, (nd, v))
+                push(heap, (nd, v))
 
 with open("/output/" + name[:-2] + "out", "w") as fh:
     fh.write("\n".join(map(str, answers)) + "\n")
